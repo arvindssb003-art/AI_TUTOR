@@ -1,37 +1,23 @@
-# ==============================
 # Python
-# ==============================
-
 __pycache__/
 *.py[cod]
-*$py.class
 
 # Virtual environment
 .venv/
 venv/
 env/
 
-# ==============================
-# Environment / Secrets
-# ==============================
-
+# Secrets
 .env
 .env.*
 
-# Keep example environment file
 !.env.example
 
-# ==============================
-# Generated Output
-# ==============================
-
+# Generated output
 output/*
 !output/.gitkeep
 
-# ==============================
-# Audio / Video
-# ==============================
-
+# Generated audio/video
 *.mp3
 *.mp4
 *.wav
@@ -39,32 +25,19 @@ output/*
 *.aac
 *.ogg
 
-# ==============================
-# Manim Generated Files
-# ==============================
-
-media/
+# Manim generated files
 manim_media/
 *.log
 
-# ==============================
-# IDE / Editors
-# ==============================
-
+# IDE
 .vscode/
 .idea/
 
-# ==============================
-# OS Files
-# ==============================
-
+# OS
 .DS_Store
 Thumbs.db
 
-# ==============================
-# Temporary Files
-# ==============================
-
+# Temporary files
 *.tmp
 *.temp
 *.bak
