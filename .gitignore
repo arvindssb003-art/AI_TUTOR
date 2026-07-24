@@ -13,19 +13,7 @@ env/
 
 !.env.example
 
-# Generated output
-output/*
-!output/.gitkeep
-
-# Generated audio/video
-*.mp3
-*.mp4
-*.wav
-*.m4a
-*.aac
-*.ogg
-
-# Manim generated files
+# Manim generated temporary files
 manim_media/
 *.log
 
