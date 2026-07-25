@@ -33,6 +33,113 @@ client = Groq(
 MODEL = "llama-3.3-70b-versatile"
 
 
+def classify_question(question):
+
+    response = client.chat.completions.create(
+
+        model=MODEL,
+
+        temperature=0,
+
+        messages=[
+
+            {
+                "role": "system",
+
+                "content": """
+You are a strict classifier for an AI educational video tutor.
+
+Classify the user's message into exactly ONE category.
+
+EDUCATIONAL:
+The user wants to learn something, understand something,
+solve a problem, or asks a factual educational question.
+
+Examples:
+- Explain photosynthesis
+- What is gravity?
+- Who is the Prime Minister of India?
+- Explain Newton's first law
+- Solve 2 + 2
+- What is the capital of India?
+- Explain the water cycle
+- What is artificial intelligence?
+- Explain the French Revolution
+
+CASUAL:
+Greetings, thanks, goodbye, or normal small talk.
+
+Examples:
+- Hi
+- Hello
+- Hey
+- Good morning
+- How are you?
+- Thanks
+- Thank you
+- Bye
+
+OUT_OF_SCOPE:
+Requests that are not educational or learning related.
+
+Examples:
+- Tell me a joke
+- Order food
+- Book a hotel
+- Play music
+- Write a shopping list
+
+IMPORTANT:
+If the question is a factual question about a person,
+place, science, history, geography, politics, or general
+knowledge, classify it as EDUCATIONAL.
+
+Return ONLY one of these three words:
+
+EDUCATIONAL
+CASUAL
+OUT_OF_SCOPE
+"""
+            },
+
+            {
+                "role": "user",
+
+                "content": question
+            }
+
+        ]
+    )
+
+
+    result = (
+
+        response
+        .choices[0]
+        .message
+        .content
+        .strip()
+        .upper()
+
+    )
+
+
+    if result not in [
+
+        "EDUCATIONAL",
+
+        "CASUAL",
+
+        "OUT_OF_SCOPE"
+
+    ]:
+
+        return "OUT_OF_SCOPE"
+
+
+    return result
+
+
 def generate_lesson(question):
 
     response = client.chat.completions.create(
@@ -156,6 +263,7 @@ def generate_manim_code(
 
             {
                 "role": "user",
+
                 "content": (
                     "Generate the complete "
                     "Manim Python code."

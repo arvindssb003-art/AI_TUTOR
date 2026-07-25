@@ -1,29 +1,24 @@
 {
   "segments": [
     {
-      "text": "To solve this equation, we need to follow the order of operations, which means we add and subtract from left to right.",
-      "visual": "Show the equation 78+12-35+12 on the screen.",
-      "duration": 7.56
+      "text": "Let's solve a simple math problem, 3 plus 4.",
+      "visual": "Show the equation 3+4 on the screen.",
+      "duration": 3.96
     },
     {
-      "text": "First, we add 78 and 12, which gives us 90.",
-      "visual": "Highlight 78+12 and show the result 90 on the screen, replacing 78+12.",
-      "duration": 4.56
+      "text": "To find the answer, we need to add the numbers 3 and 4 together.",
+      "visual": "Animate the numbers 3 and 4 moving together.",
+      "duration": 4.704
     },
     {
-      "text": "Next, we subtract 35 from 90, resulting in 55.",
-      "visual": "Highlight 90-35 and show the result 55 on the screen, replacing 90-35.",
-      "duration": 5.304
+      "text": "When we add 3 and 4, we get 7.",
+      "visual": "Show the equation 3+4=7 on the screen.",
+      "duration": 3.36
     },
     {
-      "text": "Finally, we add 12 to 55, giving us the final answer.",
-      "visual": "Highlight 55+12 and show the result on the screen, replacing 55+12.",
-      "duration": 5.064
-    },
-    {
-      "text": "By performing these steps, we find that 78+12-35+12 equals 67.",
-      "visual": "Show the final equation 78+12-35+12=67 on the screen.",
-      "duration": 7.536
+      "text": "So, the answer to 3 plus 4 is 7.",
+      "visual": "Highlight the answer 7 on the screen.",
+      "duration": 3.72
     }
   ]
 }

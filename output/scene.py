@@ -2,46 +2,28 @@ from manim import *
 
 class VideoScene(Scene):
     def construct(self):
-        # Segment 1
-        equation = MathTex("78+12-35+12")
-        equation.to_edge(UP)
-        text = Text("To solve this equation, we need to follow the order of operations, which means we add and subtract from left to right.", color=WHITE)
-        text.to_edge(DOWN)
-        self.play(Write(equation), FadeIn(text))
-        self.wait(7.56)
-        self.play(FadeOut(text))
+        segment1_text = Text("Let's solve a simple math problem, 3 plus 4.", color=WHITE)
+        segment1_equation = MathTex("3+4", color=WHITE)
+        self.play(FadeIn(segment1_equation), FadeIn(segment1_text))
+        self.wait(3.96)
+        self.play(FadeOut(segment1_text))
 
-        # Segment 2
-        new_equation = MathTex("90-35+12")
-        new_equation.to_edge(UP)
-        text = Text("First, we add 78 and 12, which gives us 90.", color=WHITE)
-        text.to_edge(DOWN)
-        self.play(ReplacementTransform(equation, new_equation), FadeIn(text))
-        self.wait(4.56)
-        self.play(FadeOut(text))
+        segment2_text = Text("To find the answer, we need to add the numbers 3 and 4 together.", color=WHITE)
+        segment2_numbers = VGroup(MathTex("3", color=WHITE), MathTex("4", color=WHITE))
+        segment2_numbers.arrange(RIGHT)
+        self.play(FadeIn(segment2_numbers), FadeIn(segment2_text))
+        self.play(segment2_numbers[0].animate.shift(RIGHT * 0.5), segment2_numbers[1].animate.shift(LEFT * 0.5))
+        self.wait(4.704 - 1)
+        self.play(FadeOut(segment2_text))
 
-        # Segment 3
-        new_equation = MathTex("55+12")
-        new_equation.to_edge(UP)
-        text = Text("Next, we subtract 35 from 90, resulting in 55.", color=WHITE)
-        text.to_edge(DOWN)
-        self.play(ReplacementTransform(new_equation, new_equation), FadeIn(text))
-        self.wait(5.304)
-        self.play(FadeOut(text))
+        segment3_text = Text("When we add 3 and 4, we get 7.", color=WHITE)
+        segment3_equation = MathTex("3+4=7", color=WHITE)
+        self.play(FadeIn(segment3_equation), FadeIn(segment3_text))
+        self.wait(3.36)
+        self.play(FadeOut(segment3_text))
 
-        # Segment 4
-        new_equation = MathTex("67")
-        new_equation.to_edge(UP)
-        text = Text("Finally, we add 12 to 55, giving us the final answer.", color=WHITE)
-        text.to_edge(DOWN)
-        self.play(ReplacementTransform(new_equation, new_equation), FadeIn(text))
-        self.wait(5.064)
-        self.play(FadeOut(text))
-
-        # Segment 5
-        final_equation = MathTex("78+12-35+12=67")
-        final_equation.to_edge(UP)
-        text = Text("By performing these steps, we find that 78+12-35+12 equals 67.", color=WHITE)
-        text.to_edge(DOWN)
-        self.play(Write(final_equation), FadeIn(text))
-        self.wait(7.536)
+        segment4_text = Text("So, the answer to 3 plus 4 is 7.", color=WHITE)
+        segment4_answer = MathTex("7", color=WHITE)
+        segment4_answer.set_color(YELLOW)
+        self.play(FadeIn(segment4_answer), FadeIn(segment4_text))
+        self.wait(3.72)
