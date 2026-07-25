@@ -1,24 +1,34 @@
 {
   "segments": [
     {
-      "text": "Let's solve a simple math problem, 3 plus 4.",
-      "visual": "Show the equation 3+4 on the screen.",
-      "duration": 3.96
+      "text": "To solve the multiplication problem 999 times 1045, we first need to understand the basics of multiplication.",
+      "visual": "Show a simple multiplication equation on the screen, such as 2 times 3 equals 6, using basic shapes and text.",
+      "duration": 8.856
     },
     {
-      "text": "To find the answer, we need to add the numbers 3 and 4 together.",
-      "visual": "Animate the numbers 3 and 4 moving together.",
-      "duration": 4.704
+      "text": "We can break down 999 into 1000 minus 1 to make the calculation easier.",
+      "visual": "Display 999 as 1000 minus 1 on the screen, using text and basic shapes to illustrate the equation.",
+      "duration": 6.576
     },
     {
-      "text": "When we add 3 and 4, we get 7.",
-      "visual": "Show the equation 3+4=7 on the screen.",
-      "duration": 3.36
+      "text": "Now, let's calculate 1000 times 1045, which equals 1,045,000.",
+      "visual": "Show the multiplication of 1000 by 1045 on the screen, with the result 1,045,000 displayed prominently.",
+      "duration": 7.32
     },
     {
-      "text": "So, the answer to 3 plus 4 is 7.",
-      "visual": "Highlight the answer 7 on the screen.",
-      "duration": 3.72
+      "text": "Next, we calculate 1 times 1045, which equals 1045.",
+      "visual": "Display the multiplication of 1 by 1045 on the screen, with the result 1045 shown clearly.",
+      "duration": 5.928
+    },
+    {
+      "text": "Now, we subtract 1045 from 1,045,000 to get our final answer.",
+      "visual": "Show the subtraction of 1045 from 1,045,000 on the screen, with the result of the subtraction displayed as 1,044,955.",
+      "duration": 6.408
+    },
+    {
+      "text": "Therefore, 999 times 1045 equals 1,044,955.",
+      "visual": "Display the final answer, 1,044,955, on the screen, with the original equation 999 times 1045 shown alongside it.",
+      "duration": 8.544
     }
   ]
 }

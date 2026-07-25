@@ -2,28 +2,67 @@ from manim import *
 
 class VideoScene(Scene):
     def construct(self):
-        segment1_text = Text("Let's solve a simple math problem, 3 plus 4.", color=WHITE)
-        segment1_equation = MathTex("3+4", color=WHITE)
-        self.play(FadeIn(segment1_equation), FadeIn(segment1_text))
-        self.wait(3.96)
-        self.play(FadeOut(segment1_text))
+        # Segment 1
+        text1 = Text("To solve the multiplication problem 999 times 1045, we first need to understand the basics of multiplication.", color=WHITE)
+        visual1 = VGroup(
+            MathTex("2 \\times 3 = 6"),
+            Line(LEFT * 2, RIGHT * 2, color=YELLOW)
+        )
+        visual1.to_edge(UP)
+        self.play(Create(visual1), Write(text1))
+        self.wait(8.856)
+        self.play(FadeOut(text1))
 
-        segment2_text = Text("To find the answer, we need to add the numbers 3 and 4 together.", color=WHITE)
-        segment2_numbers = VGroup(MathTex("3", color=WHITE), MathTex("4", color=WHITE))
-        segment2_numbers.arrange(RIGHT)
-        self.play(FadeIn(segment2_numbers), FadeIn(segment2_text))
-        self.play(segment2_numbers[0].animate.shift(RIGHT * 0.5), segment2_numbers[1].animate.shift(LEFT * 0.5))
-        self.wait(4.704 - 1)
-        self.play(FadeOut(segment2_text))
+        # Segment 2
+        text2 = Text("We can break down 999 into 1000 minus 1 to make the calculation easier.", color=WHITE)
+        visual2 = VGroup(
+            MathTex("999 = 1000 - 1"),
+            Line(LEFT * 2, RIGHT * 2, color=YELLOW)
+        )
+        visual2.to_edge(UP)
+        self.play(ReplacementTransform(visual1, visual2), Write(text2))
+        self.wait(6.576)
+        self.play(FadeOut(text2))
 
-        segment3_text = Text("When we add 3 and 4, we get 7.", color=WHITE)
-        segment3_equation = MathTex("3+4=7", color=WHITE)
-        self.play(FadeIn(segment3_equation), FadeIn(segment3_text))
-        self.wait(3.36)
-        self.play(FadeOut(segment3_text))
+        # Segment 3
+        text3 = Text("Now, let's calculate 1000 times 1045, which equals 1,045,000.", color=WHITE)
+        visual3 = VGroup(
+            MathTex("1000 \\times 1045 = 1,045,000"),
+            Line(LEFT * 2, RIGHT * 2, color=YELLOW)
+        )
+        visual3.to_edge(UP)
+        self.play(ReplacementTransform(visual2, visual3), Write(text3))
+        self.wait(7.32)
+        self.play(FadeOut(text3))
 
-        segment4_text = Text("So, the answer to 3 plus 4 is 7.", color=WHITE)
-        segment4_answer = MathTex("7", color=WHITE)
-        segment4_answer.set_color(YELLOW)
-        self.play(FadeIn(segment4_answer), FadeIn(segment4_text))
-        self.wait(3.72)
+        # Segment 4
+        text4 = Text("Next, we calculate 1 times 1045, which equals 1045.", color=WHITE)
+        visual4 = VGroup(
+            MathTex("1 \\times 1045 = 1045"),
+            Line(LEFT * 2, RIGHT * 2, color=YELLOW)
+        )
+        visual4.to_edge(UP)
+        self.play(ReplacementTransform(visual3, visual4), Write(text4))
+        self.wait(5.928)
+        self.play(FadeOut(text4))
+
+        # Segment 5
+        text5 = Text("Now, we subtract 1045 from 1,045,000 to get our final answer.", color=WHITE)
+        visual5 = VGroup(
+            MathTex("1,045,000 - 1045 = 1,044,955"),
+            Line(LEFT * 2, RIGHT * 2, color=YELLOW)
+        )
+        visual5.to_edge(UP)
+        self.play(ReplacementTransform(visual4, visual5), Write(text5))
+        self.wait(6.408)
+        self.play(FadeOut(text5))
+
+        # Segment 6
+        text6 = Text("Therefore, 999 times 1045 equals 1,044,955.", color=WHITE)
+        visual6 = VGroup(
+            MathTex("999 \\times 1045 = 1,044,955"),
+            Line(LEFT * 2, RIGHT * 2, color=YELLOW)
+        )
+        visual6.to_edge(UP)
+        self.play(ReplacementTransform(visual5, visual6), Write(text6))
+        self.wait(8.544)
