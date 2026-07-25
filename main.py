@@ -1,6 +1,9 @@
 import json
+import shutil
+from pathlib import Path
 
 from ai.groq import (
+    classify_question,
     generate_lesson,
     generate_manim_code
 )
@@ -21,327 +24,300 @@ from media.merge import (
 )
 
 
-def is_greeting(question):
+# ============================================================
+# OUTPUT FOLDER
+# ============================================================
 
-    greetings = [
-
-        "hi",
-        "hello",
-        "hey",
-        "hi there",
-        "hello there",
-        "hey there",
-        "good morning",
-        "good afternoon",
-        "good evening"
-
-    ]
-
-    return question.lower().strip() in greetings
+OUTPUT_DIR = Path("output")
 
 
-def is_thanks(question):
+# ============================================================
+# CLEAN OLD OUTPUT FILES
+# ============================================================
 
-    thanks = [
+def clean_output():
 
-        "thanks",
-        "thank you",
-        "thankyou",
-        "thanks a lot",
-        "thank you so much"
+    OUTPUT_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
-    ]
+    print()
+    print("Cleaning previous generated files...")
 
-    return question.lower().strip() in thanks
+    for item in OUTPUT_DIR.iterdir():
 
+        try:
+
+            if item.is_dir():
+
+                shutil.rmtree(item)
+
+            else:
+
+                item.unlink()
+
+        except Exception as error:
+
+            print(
+                f"Warning: Could not remove "
+                f"{item}: {error}"
+            )
+
+    print(
+        "Previous files removed."
+    )
+
+
+# ============================================================
+# GENERATE VIDEO
+# ============================================================
 
 def generate_video(question):
 
     print()
+    print("=" * 60)
+    print("STARTING VIDEO GENERATION")
+    print("=" * 60)
+    print()
 
-    print(
-        "Generating lesson..."
-    )
+
+    # --------------------------------------------------------
+    # IMPORTANT:
+    # Remove previous question's files
+    # --------------------------------------------------------
+
+    clean_output()
 
 
-    # ==================================================
-    # STEP 1
-    # Generate lesson
-    # ==================================================
+    # --------------------------------------------------------
+    # STEP 1: GENERATE LESSON
+    # --------------------------------------------------------
+
+    print()
+    print("Generating lesson...")
 
     lesson = generate_lesson(
-
         question
-
     )
 
 
-    print(
-
-        f"Created "
-        f"{len(lesson['segments'])} "
-        f"lesson segments."
-
+    segments = lesson.get(
+        "segments",
+        []
     )
 
 
-    # ==================================================
-    # STEP 2
-    # Generate voice
-    # ==================================================
+    if not segments:
 
-    print()
-
-    print(
-
-        "Generating voice..."
-
-    )
-
-
-    generate_all_voice(
-
-        lesson["segments"]
-
-    )
-
-
-    # ==================================================
-    # STEP 3
-    # Get exact voice duration
-    # ==================================================
-
-    print()
-
-    print(
-
-        "Measuring voice timing..."
-
-    )
-
-
-    durations = get_audio_durations(
-
-        len(
-
-            lesson["segments"]
-
+        raise ValueError(
+            "No lesson segments were generated."
         )
 
+
+    print(
+        f"Created {len(segments)} lesson segments."
     )
 
 
-    for i, duration in enumerate(
+    # --------------------------------------------------------
+    # STEP 2: GENERATE VOICE
+    # --------------------------------------------------------
 
-        durations
+    print()
+    print("Generating voice...")
 
-    ):
+    generate_all_voice(
+        segments
+    )
 
-        lesson["segments"][i][
+
+    # --------------------------------------------------------
+    # STEP 3: GET EXACT AUDIO DURATIONS
+    # --------------------------------------------------------
+
+    print()
+    print("Measuring voice timing...")
+
+    durations = get_audio_durations(
+        len(segments)
+    )
+
+
+    if len(durations) != len(segments):
+
+        raise ValueError(
+            "Number of audio durations does not "
+            "match number of lesson segments."
+        )
+
+
+    for i, duration in enumerate(durations):
+
+        segments[i][
             "duration"
         ] = duration
 
-
         print(
-
             f"Segment {i + 1}: "
             f"{duration:.2f} seconds"
-
         )
 
 
-    # ==================================================
-    # STEP 4
-    # Save lesson
-    # ==================================================
+    # --------------------------------------------------------
+    # STEP 4: SAVE LESSON
+    # --------------------------------------------------------
+
+    lesson_file = (
+        OUTPUT_DIR /
+        "lesson.json"
+    )
+
 
     with open(
-
-        "output/lesson.json",
-
+        lesson_file,
         "w",
-
         encoding="utf-8"
-
     ) as file:
 
         json.dump(
-
             lesson,
-
             file,
-
             indent=2,
-
             ensure_ascii=False
-
         )
 
 
-    # ==================================================
-    # STEP 5
-    # Generate Manim code
-    # ==================================================
+    # --------------------------------------------------------
+    # STEP 5: GENERATE MANIM CODE
+    # --------------------------------------------------------
 
     print()
-
     print(
-
         "Creating synchronized animation..."
-
     )
 
 
     manim_code = generate_manim_code(
-
         question,
-
         lesson
-
     )
 
 
     save_manim_code(
-
         manim_code
-
     )
 
 
-    # ==================================================
-    # STEP 6
-    # Render Manim
-    # ==================================================
+    # --------------------------------------------------------
+    # STEP 6: RENDER MANIM
+    # --------------------------------------------------------
 
     print()
-
     print(
-
         "Rendering animation..."
-
     )
 
 
     render_manim()
 
 
-    # ==================================================
-    # STEP 7
-    # Merge audio
-    # ==================================================
+    # --------------------------------------------------------
+    # STEP 7: MERGE AUDIO SEGMENTS
+    # --------------------------------------------------------
 
     print()
-
     print(
-
         "Joining voice segments..."
-
     )
 
 
     merge_audio_segments(
-
-        len(
-
-            lesson["segments"]
-
-        )
-
+        len(segments)
     )
 
 
-    # ==================================================
-    # STEP 8
-    # Create final video
-    # ==================================================
+    # --------------------------------------------------------
+    # STEP 8: CREATE FINAL VIDEO
+    # --------------------------------------------------------
 
     print()
-
     print(
-
         "Creating final video..."
-
     )
 
 
     merge_video_audio()
 
 
+    # --------------------------------------------------------
+    # CHECK FINAL VIDEO
+    # --------------------------------------------------------
+
+    final_video = (
+        OUTPUT_DIR /
+        "final_video.mp4"
+    )
+
+
+    if not final_video.exists():
+
+        raise FileNotFoundError(
+            "Final video was not created."
+        )
+
+
+    print()
+    print("=" * 60)
+    print("VIDEO READY")
+    print("=" * 60)
     print()
 
     print(
-
-        "=========================================="
-
-    )
-
-    print(
-
-        "          VIDEO READY"
-
-    )
-
-    print(
-
-        "=========================================="
-
+        f"Final video: {final_video}"
     )
 
     print()
 
-    print(
 
-        "output/final_video.mp4"
+    # --------------------------------------------------------
+    # IMPORTANT:
+    #
+    # Do NOT clean output here.
+    #
+    # The final video is still needed by the user.
+    #
+    # When the next question comes,
+    # clean_output() will remove everything.
+    # --------------------------------------------------------
 
-    )
+    return final_video
 
-    print()
 
+# ============================================================
+# MAIN CHATBOT
+# ============================================================
 
 def main():
 
     print()
+    print("=" * 60)
+    print("                 AI VIDEO TUTOR")
+    print("=" * 60)
+    print()
 
     print(
-
-        "=================================================="
-
+        "Ask an educational question."
     )
 
     print(
-
-        "                 AI VIDEO TUTOR"
-
-    )
-
-    print(
-
-        "=================================================="
-
+        "I will generate an explanatory video."
     )
 
     print()
 
     print(
-
-        "Ask a question to generate an educational video."
-
-    )
-
-    print()
-
-    print(
-
-        "You can keep asking questions."
-
-    )
-
-    print()
-
-    print(
-
         "Type 'exit' or 'quit' to stop."
-
     )
 
     print()
@@ -351,25 +327,25 @@ def main():
 
         try:
 
+            # ------------------------------------------------
+            # ASK QUESTION
+            # ------------------------------------------------
+
             question = input(
-
                 "You: "
-
             ).strip()
 
 
-            # ==========================================
-            # Empty input
-            # ==========================================
+            # ------------------------------------------------
+            # EMPTY INPUT
+            # ------------------------------------------------
 
             if not question:
 
                 print()
 
                 print(
-
                     "AI: Please ask me a question."
-
                 )
 
                 print()
@@ -377,26 +353,20 @@ def main():
                 continue
 
 
-            # ==========================================
-            # Exit
-            # ==========================================
+            # ------------------------------------------------
+            # EXIT
+            # ------------------------------------------------
 
             if question.lower() in [
-
                 "exit",
-
                 "quit",
-
                 "q"
-
             ]:
 
                 print()
 
                 print(
-
                     "AI: Goodbye!"
-
                 )
 
                 print()
@@ -404,30 +374,42 @@ def main():
                 break
 
 
-            # ==========================================
-            # Greeting
-            # ==========================================
+            # ------------------------------------------------
+            # CLASSIFY QUESTION
+            # ------------------------------------------------
 
-            if is_greeting(
+            print()
 
+            print(
+                "AI: Understanding your question..."
+            )
+
+
+            category = classify_question(
                 question
+            )
 
-            ):
+
+            # ------------------------------------------------
+            # CASUAL CONVERSATION
+            # ------------------------------------------------
+
+            if category == "CASUAL":
 
                 print()
 
                 print(
-
                     "AI: Hello! 👋"
-
                 )
 
                 print(
+                    "AI: I'm your AI Video Tutor."
+                )
 
-                    "AI: Ask me any educational "
+                print(
+                    "AI: Ask me an educational "
                     "question and I'll create "
-                    "an explanatory video for you."
-
+                    "a video explanation."
                 )
 
                 print()
@@ -435,22 +417,22 @@ def main():
                 continue
 
 
-            # ==========================================
-            # Thanks
-            # ==========================================
+            # ------------------------------------------------
+            # OUT OF SCOPE
+            # ------------------------------------------------
 
-            if is_thanks(
-
-                question
-
-            ):
+            if category == "OUT_OF_SCOPE":
 
                 print()
 
                 print(
+                    "AI: I am designed to help "
+                    "with educational questions."
+                )
 
-                    "AI: You're welcome! 😊"
-
+                print(
+                    "AI: Please ask me something "
+                    "you would like to learn."
                 )
 
                 print()
@@ -458,74 +440,88 @@ def main():
                 continue
 
 
-            # ==========================================
-            # Generate educational video
-            # ==========================================
+            # ------------------------------------------------
+            # EDUCATIONAL QUESTION
+            # ------------------------------------------------
 
-            try:
+            if category == "EDUCATIONAL":
 
-                generate_video(
+                try:
 
-                    question
+                    final_video = generate_video(
+                        question
+                    )
 
-                )
+
+                    print()
+
+                    print(
+                        "Your video is ready:"
+                    )
+
+                    print(
+                        final_video
+                    )
+
+                    print()
+
+                    print(
+                        "Ask another question "
+                        "to generate a new video."
+                    )
+
+                    print()
 
 
-            except Exception as error:
+                except Exception as error:
+
+                    print()
+
+                    print("=" * 60)
+
+                    print(
+                        "VIDEO GENERATION FAILED"
+                    )
+
+                    print("=" * 60)
+
+                    print()
+
+                    print(
+                        str(error)
+                    )
+
+                    print()
+
+                    # ----------------------------------------
+                    # Clean failed generation
+                    # ----------------------------------------
+
+                    clean_output()
+
+                    print(
+                        "Temporary files cleaned."
+                    )
+
+                    print()
+
+                    continue
+
+
+            # ------------------------------------------------
+            # UNKNOWN CATEGORY
+            # ------------------------------------------------
+
+            else:
 
                 print()
 
                 print(
-
-                    "AI: I couldn't generate "
-                    "the video for that question."
-
+                    "AI: I couldn't understand "
+                    "that request."
                 )
 
                 print()
-
-                print(
-
-                    "Error:"
-
-                )
-
-                print(
-
-                    str(error)
-
-                )
-
-                print()
-
-                print(
-
-                    "You can ask another question."
-
-                )
-
-                print()
-
-
-            # ==========================================
-            # Continue chatbot
-            # ==========================================
-
-            print()
-
-            print(
-
-                "-" * 50
-
-            )
-
-            print(
-
-                "Ask another question."
-
-            )
-
-            print()
 
 
         except KeyboardInterrupt:
@@ -533,9 +529,7 @@ def main():
             print()
 
             print(
-
                 "AI Video Tutor stopped."
-
             )
 
             print()
@@ -548,15 +542,17 @@ def main():
             print()
 
             print(
-
                 "AI Video Tutor stopped."
-
             )
 
             print()
 
             break
 
+
+# ============================================================
+# START APPLICATION
+# ============================================================
 
 if __name__ == "__main__":
 

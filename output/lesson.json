@@ -1,29 +1,29 @@
 {
   "segments": [
     {
-      "text": "Mathematics is the study of numbers, quantities, and shapes, and how they relate to each other. It's a vast and fascinating field that helps us understand the world around us.",
-      "visual": "A simple animation of numbers and shapes appearing on screen, with a subtle background texture of mathematical symbols.",
-      "duration": 11.496
+      "text": "To solve this equation, we need to follow the order of operations, which means we add and subtract from left to right.",
+      "visual": "Show the equation 78+12-35+12 on the screen.",
+      "duration": 7.56
     },
     {
-      "text": "At its core, mathematics is about solving problems and finding patterns. It involves using logical reasoning, critical thinking, and analytical skills to understand complex concepts and ideas.",
-      "visual": "An animation of a person solving a simple math problem on a chalkboard, with thought bubbles and equations appearing above their head.",
-      "duration": 13.512
+      "text": "First, we add 78 and 12, which gives us 90.",
+      "visual": "Highlight 78+12 and show the result 90 on the screen, replacing 78+12.",
+      "duration": 4.56
     },
     {
-      "text": "Mathematics is divided into various branches, including algebra, geometry, calculus, and statistics. Each branch deals with different aspects of mathematics, from solving equations to understanding data and probability.",
-      "visual": "A simple diagram showing the different branches of mathematics, with each branch represented by a distinct shape or color.",
-      "duration": 15.648
+      "text": "Next, we subtract 35 from 90, resulting in 55.",
+      "visual": "Highlight 90-35 and show the result 55 on the screen, replacing 90-35.",
+      "duration": 5.304
     },
     {
-      "text": "Mathematics has numerous real-world applications, from science and engineering to finance and economics. It helps us model real-world phenomena, make predictions, and optimize systems.",
-      "visual": "An animation of a scientist using math to model a real-world phenomenon, such as the motion of a projectile or the growth of a population.",
-      "duration": 13.248
+      "text": "Finally, we add 12 to 55, giving us the final answer.",
+      "visual": "Highlight 55+12 and show the result on the screen, replacing 55+12.",
+      "duration": 5.064
     },
     {
-      "text": "In conclusion, mathematics is a powerful tool that helps us understand the world, solve problems, and make informed decisions. It's a fascinating field that continues to evolve and shape our lives in profound ways.",
-      "visual": "A simple animation of a person looking at a mathematical equation, with a look of understanding and wonder on their face, as the camera zooms out to show the beauty of mathematics in the world around us.",
-      "duration": 13.92
+      "text": "By performing these steps, we find that 78+12-35+12 equals 67.",
+      "visual": "Show the final equation 78+12-35+12=67 on the screen.",
+      "duration": 7.536
     }
   ]
 }
